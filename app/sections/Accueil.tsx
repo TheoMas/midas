@@ -15,8 +15,6 @@ const disciplines = [
   { l: 'S', n: 'tand-up' },
 ]
 
-const acro: React.CSSProperties = { fontSize: 'clamp(26px,3vw,36px)', fontWeight: 500, lineHeight: 1.1, padding: '7px 0' }
-
 const HELLOASSO = 'https://www.helloasso.com/associations/association-midas/evenements/cabaret-midas'
 
 const participants = ['Najim Ziani', 'Laurine Defrance', 'Clyventz', "Imp'Out"]
@@ -127,12 +125,13 @@ export default function Accueil({ onNavigate }: Props) {
             </div>
             <MidasMark width={64} style={{ flex: '0 0 64px' }} />
           </div>
-          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column' }}>
+          {/* L'acrostiche remplit tout l'espace restant : taille de police en unités de conteneur (cqh/cqw). */}
+          <div style={{ flex: 1, minHeight: 240, containerType: 'size', display: 'flex', flexDirection: 'column' }}>
             {disciplines.map((d) => (
-              <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 14 }}>
-                {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
-                <div style={{ ...acro, width: 50, flex: '0 0 50px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
-                <div style={{ ...acro, color: TEXT }}>{d.n}</div>
+              <div key={d.l} style={{ flex: 1, display: 'flex', alignItems: 'stretch', gap: '0.4em', fontSize: 'min(14cqh, 11cqw)', fontWeight: 500, lineHeight: 1 }}>
+                {/* Même taille et même centrage que le mot : la lettre et le mot partagent la même ligne de base. */}
+                <div style={{ width: '1.5em', flex: '0 0 1.5em', borderLeft: BORDER, borderRight: BORDER, display: 'flex', alignItems: 'center', justifyContent: 'center', color: PINK }}>{d.l}</div>
+                <div style={{ display: 'flex', alignItems: 'center', color: TEXT }}>{d.n}</div>
               </div>
             ))}
           </div>
