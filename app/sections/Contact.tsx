@@ -54,7 +54,7 @@ export default function Contact() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 14 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ ...box, padding: 'clamp(22px,3vw,32px)', display: 'flex', flexDirection: 'column', gap: 22 }}>
-            <Tag>Association MIDAS / Dysteel</Tag>
+            <Tag>Association MIDAS by Dysteel</Tag>
             <div>
               <div style={{ fontSize: 14, color: GREEN }}>e-mail</div>
               <a href="mailto:contact@associationmidas.fr" style={{ ...bigLink, display: 'block' }}>contact@associationmidas.fr</a>
