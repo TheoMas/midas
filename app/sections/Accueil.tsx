@@ -191,7 +191,7 @@ export default function Accueil({ onNavigate }: Props) {
       <Reveal style={{ ...box, padding: 'clamp(28px,5vw,56px)', marginBottom: 'clamp(30px,5vw,60px)' }}>
         <div style={{ fontSize: 14, color: GREEN, animation: 'blink 3s ease-in-out infinite' }}>&gt; transmission entrante_</div>
         <p style={{ fontSize: 'clamp(22px,3.4vw,36px)', fontWeight: 500, lineHeight: 1.35, margin: '18px 0 0', maxWidth: 880 }}>
-          Quelque part, un signal nommé <span style={{ background: PINK, color: '#1A0F1E', display: 'inline-block', lineHeight: 1, padding: '0.2em 8px', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' } as React.CSSProperties}>AECHOLA</span> traverse le vide. L&apos;équipage est en route. Le reste, vous le vivrez à bord.
+          Quelque part, un signal nommé <span style={{ background: PINK, color: '#1A0F1E', display: 'inline-block', lineHeight: 1, padding: '0.2em 8px', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' } as React.CSSProperties}>AECHOLA</span>{' '}traverse le vide. L&apos;équipage est en route. Le reste, vous le vivrez à bord.
         </p>
       </Reveal>
     </section>

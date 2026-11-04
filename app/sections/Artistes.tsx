@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react'
 import Reveal from '@/app/components/Reveal'
 import { GREEN, PINK, PageHeader, SHOW_AT, Tag, box, dim, sectionStyle } from '@/app/components/ui'
 
-interface Artist { name: string; disc: string; tag: string; code: string; photo?: string; logo?: boolean; insta?: string }
+interface Artist { name: string; disc: string; tag: string; code: string; photo?: string; logo?: boolean; pad?: string; insta?: string }
 
 const artists: Artist[] = [
   { name: 'Najim Ziani',      disc: 'Stand-up',      tag: 'Humoriste',         code: '08-768', photo: '/artistes/najim-ziani.jpg', insta: 'najim.ziani' },
   { name: 'Laurine Defrance', disc: 'Stand-up',      tag: 'Humoriste',         code: '08-457', photo: '/artistes/laurine-defrance.jpg', insta: 'laurine.defrance' },
   { name: 'Clyventz',         disc: 'Stand-up',      tag: 'Humoriste · MC de la soirée', code: '08-512', photo: '/artistes/clyventz.jpg', insta: 'clyventz_standup' },
-  { name: "Imp'Out",          disc: 'Improvisation', tag: 'Troupe',            code: '08-695', photo: '/artistes/impout.png', logo: true, insta: 'impout67' },
+  { name: "Imp'Out",          disc: 'Improvisation', tag: 'Troupe',            code: '08-695', photo: '/artistes/impout.png', logo: true, pad: '22% 12% 10%', insta: 'impout67' },
   { name: 'Dysteel',          disc: 'Musique live',  tag: "L'équipage sonore", code: '08-119', photo: '/artistes/dysteel.png', logo: true, insta: 'dysteel.music' },
 ]
 
@@ -43,7 +43,7 @@ export default function Artistes() {
           <Reveal key={a.name} style={{ ...box, padding: 14, display: 'flex', flexDirection: 'column' }}>
             <div style={{ ...portrait, ...(a.photo && { border: 'none' }) }}>
               {a.photo
-                ? <img src={a.photo} alt={a.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: a.logo ? 'contain' : 'cover', background: '#000' }} />
+                ? <img src={a.photo} alt={a.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: a.logo ? 'contain' : 'cover', background: '#000', padding: a.pad, boxSizing: 'border-box' }} />
                 : '[ Portrait ]'}
               <TargetCode code={a.code} />
             </div>
