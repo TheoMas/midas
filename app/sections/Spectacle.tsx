@@ -7,6 +7,13 @@ const experience = [
   { t: 'La fusion',   d: 'Une même scène qui accueille successivement cinq disciplines différentes.' },
 ]
 
+// Photos d'artistes en attendant les visuels du spectacle.
+const visuals = [
+  { src: '/artistes/clyventz.jpg',         name: 'Clyventz · MC de la soirée' },
+  { src: '/artistes/najim-ziani.jpg',      name: 'Najim Ziani' },
+  { src: '/artistes/laurine-defrance.jpg', name: 'Laurine Defrance' },
+]
+
 const note = { fontSize: 13.5, color: dim(0.5), margin: 0 }
 
 export default function Spectacle() {
@@ -44,9 +51,10 @@ export default function Spectacle() {
       </Reveal>
 
       <Reveal style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,220px),1fr))', gap: 14 }}>
-        {[1, 2, 3].map((g) => (
-          <div key={g} style={{ ...box, aspectRatio: '4/3', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, color: 'rgba(187,104,241,0.8)' }}>
-            [ Visuel à venir ]
+        {visuals.map((v) => (
+          <div key={v.src} style={{ ...box, aspectRatio: '4/3', position: 'relative', overflow: 'hidden' }}>
+            <img src={v.src} alt={v.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%' }} />
+            <Tag size={13} style={{ position: 'absolute', left: 10, bottom: 10, padding: '2px 10px' }}>{v.name}</Tag>
           </div>
         ))}
       </Reveal>

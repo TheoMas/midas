@@ -44,8 +44,8 @@ export default function Accueil({ onNavigate }: Props) {
 
   return (
     <section style={{ animation: 'pageIn .5s ease both', maxWidth: 1240, margin: '0 auto', padding: 'clamp(24px,4vw,44px) clamp(14px,4vw,40px) 0', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      {/* Hero : occupe tout le premier écran, la fenêtre « selected » arrive au scroll */}
-      <div style={{ minHeight: 'calc(100svh - 70px - clamp(24px,4vw,44px) - 14px)', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {/* Hero : occupe tout le premier écran (plafonné pour les écrans très hauts), la fenêtre « selected » arrive au scroll */}
+      <div style={{ minHeight: 'min(calc(100svh - 70px - clamp(24px,4vw,44px) - 14px), 820px)', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ fontSize: 13, color: dim(0.6) }}>01 — Plan d&apos;embarquement</div>
 
       <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
