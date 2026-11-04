@@ -15,7 +15,7 @@ const disciplines = [
   { l: 'S', n: 'tand-up' },
 ]
 
-const acro: React.CSSProperties = { fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 500, lineHeight: 1.1, padding: '8px 0' }
+const acro: React.CSSProperties = { fontSize: 'clamp(20px,2.2vw,26px)', fontWeight: 500, lineHeight: 1.1, padding: '6px 0' }
 
 const HELLOASSO = 'https://www.helloasso.com/associations/association-midas/evenements/cabaret-midas'
 
@@ -116,37 +116,6 @@ export default function Accueil({ onNavigate }: Props) {
 
       <Reveal><Countdown /></Reveal>
 
-      {/* Disciplines */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-        <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
-          <svg viewBox="0 0 300 150" aria-hidden style={{ width: '100%', height: 'auto', display: 'block' }} fill="none">
-            <g stroke={PINK} strokeWidth={1} opacity={0.6}>
-              {[0, 75, 150, 225, 300].map((x) => <line key={`v${x}`} x1={x} y1={0} x2={x} y2={150} />)}
-              {[0, 50, 100, 150].map((y) => <line key={`h${y}`} x1={0} y1={y} x2={300} y2={y} />)}
-            </g>
-            <path d="M0 115 C 40 95, 80 70, 130 75 S 200 105, 230 60 S 280 70, 300 80" stroke={GREEN} strokeWidth={2.5} />
-            <path d="M0 95 C 30 140, 60 140, 85 100 S 120 70, 150 110 S 190 150, 215 70 S 245 -5, 262 60 S 285 120, 300 105" stroke={PINK} strokeWidth={3} />
-          </svg>
-          <div>
-            <Tag>L&apos;équipage à bord</Tag>
-            <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.65, color: dim(0.72) }}>Cinq disciplines qui se répondent sur une même scène, sans frontière.</p>
-          </div>
-        </Reveal>
-
-        <Reveal style={{ ...box, flex: '2 1 560px', minWidth: 0, padding: 'clamp(20px,3vw,30px)', display: 'flex', flexWrap: 'wrap', gap: 'clamp(20px,4vw,40px)', alignItems: 'center', justifyContent: 'center' }}>
-          <MidasMark width={240} style={{ flex: '0 1 240px', maxWidth: '100%' }} />
-          <div style={{ flex: '1 1 280px', display: 'flex', flexDirection: 'column' }}>
-            {disciplines.map((d) => (
-              <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 12 }}>
-                {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
-                <div style={{ ...acro, width: 42, flex: '0 0 42px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
-                <div style={{ ...acro, color: TEXT }}>{d.n}</div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-
       {/* Participation + date + lieu */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)' }}>
@@ -164,9 +133,23 @@ export default function Accueil({ onNavigate }: Props) {
           </div>
           <button onClick={() => onNavigate('artistes')} className="btn btn-ghost" style={{ marginTop: 22, fontSize: 15, padding: '9px 20px' }}>Voir les artistes</button>
         </Reveal>
-        <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)' }}>
-          <Tag>La soirée</Tag>
-          <div style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 500, lineHeight: 1.1, marginTop: 16 }}>Samedi 16<br />janvier 2027</div>
+        <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)', display: 'flex', flexDirection: 'column', gap: 28 }}>
+          <div>
+            <Tag>La soirée</Tag>
+            <div style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 500, lineHeight: 1.1, marginTop: 16 }}>Samedi 16<br />janvier 2027</div>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {disciplines.map((d) => (
+                <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 12 }}>
+                  {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
+                  <div style={{ ...acro, width: 36, flex: '0 0 36px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
+                  <div style={{ ...acro, color: TEXT }}>{d.n}</div>
+                </div>
+              ))}
+            </div>
+            <MidasMark width={96} style={{ flex: '0 0 96px' }} />
+          </div>
         </Reveal>
         <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)' }}>
           <Tag>Point d&apos;embarquement</Tag>
