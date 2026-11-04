@@ -128,7 +128,7 @@ export default function Accueil({ onNavigate }: Props) {
           {/* L'acrostiche remplit tout l'espace restant : taille de police en unités de conteneur (cqh/cqw). */}
           <div style={{ flex: 1, minHeight: 240, containerType: 'size', display: 'flex', flexDirection: 'column' }}>
             {disciplines.map((d) => (
-              <div key={d.l} style={{ flex: 1, display: 'flex', alignItems: 'stretch', gap: '0.4em', fontSize: 'min(14cqh, 11cqw)', fontWeight: 500, lineHeight: 1 }}>
+              <div key={d.l} style={{ flex: 1, display: 'flex', alignItems: 'stretch', gap: '0.4em', fontSize: 'min(14cqh, 12.3cqw)', fontWeight: 500, lineHeight: 1 }}>
                 {/* Même taille et même centrage que le mot : la lettre et le mot partagent la même ligne de base. */}
                 <div style={{ width: '1.5em', flex: '0 0 1.5em', borderLeft: BORDER, borderRight: BORDER, display: 'flex', alignItems: 'center', justifyContent: 'center', color: PINK }}>{d.l}</div>
                 <div style={{ display: 'flex', alignItems: 'center', color: TEXT }}>{d.n}</div>
