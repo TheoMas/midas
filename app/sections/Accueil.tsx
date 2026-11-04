@@ -120,12 +120,12 @@ export default function Accueil({ onNavigate }: Props) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)', display: 'flex', flexDirection: 'column', gap: 28 }}>
           {/* Date en haut à gauche, M en haut à droite, acrostiche calé en bas */}
-          <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', justifyContent: 'space-between' }}>
             <div>
               <Tag>La soirée</Tag>
-              <div style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 500, lineHeight: 1.1, marginTop: 16 }}>Samedi 16<br />janvier 2027</div>
+              <div style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 500, lineHeight: 1.1, marginTop: 16, whiteSpace: 'nowrap' }}>Samedi 16<br />janvier 2027</div>
             </div>
-            <MidasMark width={84} style={{ flex: '0 0 84px' }} />
+            <MidasMark width={64} style={{ flex: '0 0 64px' }} />
           </div>
           <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column' }}>
             {disciplines.map((d) => (
