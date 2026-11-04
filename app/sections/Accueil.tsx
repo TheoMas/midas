@@ -15,7 +15,7 @@ const disciplines = [
   { l: 'S', n: 'tand-up' },
 ]
 
-const acro: React.CSSProperties = { fontSize: 'clamp(20px,2.2vw,26px)', fontWeight: 500, lineHeight: 1.1, padding: '6px 0' }
+const acro: React.CSSProperties = { fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 500, lineHeight: 1.1, padding: '7px 0' }
 
 const HELLOASSO = 'https://www.helloasso.com/associations/association-midas/evenements/cabaret-midas'
 
@@ -134,21 +134,22 @@ export default function Accueil({ onNavigate }: Props) {
           <button onClick={() => onNavigate('artistes')} className="btn btn-ghost" style={{ marginTop: 22, fontSize: 15, padding: '9px 20px' }}>Voir les artistes</button>
         </Reveal>
         <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)', display: 'flex', flexDirection: 'column', gap: 28 }}>
-          <div>
-            <Tag>La soirée</Tag>
-            <div style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 500, lineHeight: 1.1, marginTop: 16 }}>Samedi 16<br />janvier 2027</div>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center' }}>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              {disciplines.map((d) => (
-                <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 12 }}>
-                  {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
-                  <div style={{ ...acro, width: 36, flex: '0 0 36px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
-                  <div style={{ ...acro, color: TEXT }}>{d.n}</div>
-                </div>
-              ))}
+          {/* Date en haut à gauche, M en haut à droite, acrostiche calé en bas */}
+          <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between' }}>
+            <div>
+              <Tag>La soirée</Tag>
+              <div style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 500, lineHeight: 1.1, marginTop: 16 }}>Samedi 16<br />janvier 2027</div>
             </div>
-            <MidasMark width={96} style={{ flex: '0 0 96px' }} />
+            <MidasMark width={84} style={{ flex: '0 0 84px' }} />
+          </div>
+          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column' }}>
+            {disciplines.map((d) => (
+              <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 14 }}>
+                {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
+                <div style={{ ...acro, width: 42, flex: '0 0 42px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
+                <div style={{ ...acro, color: TEXT }}>{d.n}</div>
+              </div>
+            ))}
           </div>
         </Reveal>
         <Reveal style={{ ...box, flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px,3vw,30px)' }}>
