@@ -4,16 +4,18 @@ import { useState } from 'react'
 import Countdown from '@/app/components/Countdown'
 import Reveal from '@/app/components/Reveal'
 import Globe from '@/app/components/Globe'
-import { BORDER, GREEN, MidasMark, PINK, RetroWindow, TEXT, Tag, box, dim } from '@/app/components/ui'
+import { BORDER, GREEN, MidasMark, PINK, RetroWindow, TEXT, Tag, WebnetMark, box, dim } from '@/app/components/ui'
 import type { Page } from '@/app/types'
 
 const disciplines = [
-  { l: 'M', n: 'usique',       d: 'Le live qui fait vibrer la coque du vaisseau.' },
-  { l: 'I', n: 'mprovisation', d: "L'imprévu comme carburant. Rien n'est écrit." },
-  { l: 'D', n: 'anse',         d: 'Les corps en apesanteur, la gravité en option.' },
-  { l: 'A', n: 'rt',           d: 'Le visuel qui transcende le réel.' },
-  { l: 'S', n: 'tand-up',      d: 'Le rire propulsé à la vitesse lumière.' },
+  { l: 'M', n: 'usique' },
+  { l: 'I', n: 'mprovisation' },
+  { l: 'D', n: 'anse' },
+  { l: 'A', n: 'rt' },
+  { l: 'S', n: 'tand-up' },
 ]
+
+const acro: React.CSSProperties = { fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 500, lineHeight: 1.1, padding: '8px 0' }
 
 const HELLOASSO = 'https://www.helloasso.com/associations/association-midas/evenements/cabaret-midas'
 
@@ -85,18 +87,8 @@ export default function Accueil({ onNavigate }: Props) {
             <Rules widths={[80, 60, 88]} />
             <Tag size={17} block>Strasbourg · 16 janvier 2027</Tag>
           </div>
-          <div style={{ ...box, flex: 1, minHeight: 260, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} fill="none" stroke={PINK} strokeWidth={1.4} vectorEffect="non-scaling-stroke">
-              <rect x="20" y="20" width="160" height="160" vectorEffect="non-scaling-stroke" />
-              <rect x="45" y="45" width="110" height="110" vectorEffect="non-scaling-stroke" />
-              <rect x="68" y="68" width="64" height="64" vectorEffect="non-scaling-stroke" />
-              {[
-                [0, 0, 68, 68], [200, 0, 132, 68], [0, 200, 68, 132], [200, 200, 132, 132],
-                [60, 0, 86, 68], [140, 0, 114, 68], [60, 200, 86, 132], [140, 200, 114, 132],
-                [0, 60, 68, 86], [0, 140, 68, 114], [200, 60, 132, 86], [200, 140, 132, 114],
-              ].map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} vectorEffect="non-scaling-stroke" />)}
-            </svg>
-            <MidasMark width={64} color={GREEN} style={{ position: 'relative' }} />
+          <div style={{ ...box, flex: 1, minHeight: 260, position: 'relative' }}>
+            <WebnetMark width="100%" style={{ position: 'absolute', inset: 18, width: 'calc(100% - 36px)', height: 'calc(100% - 36px)' }} />
           </div>
         </div>
       </div>
@@ -146,11 +138,9 @@ export default function Accueil({ onNavigate }: Props) {
           <div style={{ flex: '1 1 280px', display: 'flex', flexDirection: 'column' }}>
             {disciplines.map((d) => (
               <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 12 }}>
-                <div style={{ width: 42, flex: '0 0 42px', borderLeft: BORDER, borderRight: BORDER, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, fontWeight: 500, color: PINK, padding: '4px 0' }}>{d.l}</div>
-                <div style={{ padding: '6px 0' }}>
-                  <div style={{ fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 500, lineHeight: 1.1, color: TEXT }}>{d.n}</div>
-                  <div style={{ fontSize: 13.5, color: dim(0.6), marginTop: 2 }}>{d.d}</div>
-                </div>
+                {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
+                <div style={{ ...acro, width: 42, flex: '0 0 42px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
+                <div style={{ ...acro, color: TEXT }}>{d.n}</div>
               </div>
             ))}
           </div>
@@ -201,7 +191,7 @@ export default function Accueil({ onNavigate }: Props) {
       <Reveal style={{ ...box, padding: 'clamp(28px,5vw,56px)', marginBottom: 'clamp(30px,5vw,60px)' }}>
         <div style={{ fontSize: 14, color: GREEN, animation: 'blink 3s ease-in-out infinite' }}>&gt; transmission entrante_</div>
         <p style={{ fontSize: 'clamp(22px,3.4vw,36px)', fontWeight: 500, lineHeight: 1.35, margin: '18px 0 0', maxWidth: 880 }}>
-          Quelque part, un signal nommé <span style={{ background: PINK, color: '#1A0F1E', padding: '0 8px' }}>AECHOLA</span> traverse le vide. L&apos;équipage est en route. Le reste, vous le vivrez à bord.
+          Quelque part, un signal nommé <span style={{ background: PINK, color: '#1A0F1E', display: 'inline-block', lineHeight: 1, padding: '0.2em 8px', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' } as React.CSSProperties}>AECHOLA</span> traverse le vide. L&apos;équipage est en route. Le reste, vous le vivrez à bord.
         </p>
       </Reveal>
     </section>
