@@ -15,7 +15,7 @@ const disciplines = [
   { l: 'S', n: 'tand-up' },
 ]
 
-const acro: React.CSSProperties = { fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 500, lineHeight: 1.1, padding: '7px 0' }
+const acro: React.CSSProperties = { fontSize: 'clamp(26px,3vw,36px)', fontWeight: 500, lineHeight: 1.1, padding: '7px 0' }
 
 const HELLOASSO = 'https://www.helloasso.com/associations/association-midas/evenements/cabaret-midas'
 
@@ -131,7 +131,7 @@ export default function Accueil({ onNavigate }: Props) {
             {disciplines.map((d) => (
               <div key={d.l} style={{ display: 'flex', alignItems: 'stretch', gap: 14 }}>
                 {/* Même taille, interligne et padding que le mot : la lettre et le mot partagent la même ligne de base. */}
-                <div style={{ ...acro, width: 42, flex: '0 0 42px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
+                <div style={{ ...acro, width: 50, flex: '0 0 50px', borderLeft: BORDER, borderRight: BORDER, textAlign: 'center', color: PINK }}>{d.l}</div>
                 <div style={{ ...acro, color: TEXT }}>{d.n}</div>
               </div>
             ))}
